@@ -1,0 +1,19 @@
+{"timestamp":"2026-12-16T14:00:00.000Z","type":"session_meta","payload":{"id":"codex-sess-001","timestamp":"2026-12-16T14:00:00.000Z","cwd":"/Users/dev/my-app","originator":"codex_cli_rs"}}
+{"timestamp":"2026-12-16T14:00:01.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"<environment_context>\n  <cwd>/Users/dev/my-app</cwd>\n</environment_context>"}]}}
+{"timestamp":"2026-12-16T14:00:02.000Z","type":"event_msg","payload":{"type":"user_message","message":"Refactor src/billing/invoice.ts"}}
+{"timestamp":"2026-12-16T14:00:02.100Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Refactor src/billing/invoice.ts"}]}}
+{corrupted codex line
+{"timestamp":"2026-12-16T14:00:05.000Z","type":"response_item","payload":{"type":"function_call","name":"shell_command","arguments":"{\"command\":\"sed -n '1,120p' src/billing/invoice.ts\"}","call_id":"call-r1"}}
+{"timestamp":"2026-12-16T14:00:06.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call-r1","output":"export function calcTotal(a: number, b: number) { return a + b; }\n"}}
+{"timestamp":"2026-12-16T14:00:10.000Z","type":"response_item","payload":{"type":"function_call","name":"shell_command","arguments":"{\"command\":\"cat invoice.ts\",\"workdir\":\"/Users/dev/my-app/src/billing\"}","call_id":"call-r2"}}
+{"timestamp":"2026-12-16T14:00:11.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call-r2","output":"export function calcTotal(a: number, b: number) { return a + b; }\n"}}
+{"timestamp":"2026-12-16T14:00:20.000Z","type":"response_item","payload":{"type":"custom_tool_call","name":"apply_patch","call_id":"call-p1","input":"*** Begin Patch\n*** Update File: src/billing/invoice.ts\n@@\n-export function calcTotal(a: number, b: number) { return a + b; }\n+export function calcTotal(a: number, b: number) { return a - b; }\n*** End Patch"}}
+{"timestamp":"2026-12-16T14:00:21.000Z","type":"response_item","payload":{"type":"custom_tool_call_output","call_id":"call-p1","output":"Success. Updated the following files:\nM src/billing/invoice.ts"}}
+{"timestamp":"2026-12-16T14:00:30.000Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{\"command\":[\"bash\",\"-lc\",\"npm test\"]}" ,"call_id":"call-t1"}}
+{"timestamp":"2026-12-16T14:00:35.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call-t1","output":"{\"output\":\"1 failing test\",\"metadata\":{\"exit_code\":1}}"}}
+{"timestamp":"2026-12-16T14:00:45.000Z","type":"response_item","payload":{"type":"function_call","name":"apply_patch","arguments":"{\"input\":\"*** Begin Patch\\n*** Update File: src/billing/invoice.ts\\n@@\\n-export function calcTotal(a: number, b: number) { return a - b; }\\n+export function calcTotal(a: number, b: number) { return a * b; }\\n*** End Patch\"}","call_id":"call-p2"}}
+{"timestamp":"2026-12-16T14:00:46.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call-p2","output":"Success"}}
+{"timestamp":"2026-12-16T14:00:50.000Z","type":"event_msg","payload":{"type":"user_message","message":"wrong formula, undo that"}}
+{"timestamp":"2026-12-16T14:00:50.200Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"wrong formula, undo that"}]}}
+{"timestamp":"2026-12-16T14:01:00.000Z","type":"response_item","payload":{"type":"custom_tool_call","name":"apply_patch","call_id":"call-p3","input":"*** Begin Patch\n*** Update File: src/billing/invoice.ts\n@@\n-export function calcTotal(a: number, b: number) { return a * b; }\n+export function calcTotal(a: number, b: number) { return a + b; }\n*** End Patch"}}
+{"timestamp":"2026-12-16T14:01:05.000Z","type":"event_msg","payload":{"type":"turn_aborted","reason":"interrupted"}}

@@ -1,0 +1,49 @@
+{
+  "name": "agent-friction",
+  "version": "0.1.0",
+  "description": "Zero-config local CLI that ranks which files in a repo confuse AI coding agents the most.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "agent-friction": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ro-rbl/agent-friction.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ro-rbl/agent-friction/issues"
+  },
+  "homepage": "https://github.com/ro-rbl/agent-friction#readme",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "build:test": "rm -rf dist-test && tsc -p tsconfig.test.json && cp -R test/fixtures dist-test/test/fixtures",
+    "test": "npm run build && npm run build:test && node --test 'dist-test/test/**/*.test.js'",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "clean": "rm -rf dist dist-test"
+  },
+  "keywords": [
+    "ai",
+    "coding-agent",
+    "claude-code",
+    "codex",
+    "cli",
+    "developer-tools",
+    "analytics",
+    "local-first"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

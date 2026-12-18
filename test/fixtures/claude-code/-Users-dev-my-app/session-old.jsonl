@@ -1,0 +1,3 @@
+{"type":"user","sessionId":"cc-sess-old","cwd":"/Users/dev/my-app","timestamp":"2026-09-01T10:00:00.000Z","message":{"role":"user","content":"Inspect legacy.ts"}}
+{"type":"assistant","sessionId":"cc-sess-old","cwd":"/Users/dev/my-app","timestamp":"2026-09-01T10:00:05.000Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"tu-old-1","name":"Read","input":{"file_path":"/Users/dev/my-app/src/legacy.ts"}}]}}
+{"type":"user","sessionId":"cc-sess-old","cwd":"/Users/dev/my-app","timestamp":"2026-09-01T10:00:06.000Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tu-old-1","content":"export const old = 1;\n"}]}}

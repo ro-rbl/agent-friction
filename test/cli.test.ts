@@ -15,6 +15,11 @@ describe("CLI", () => {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
     fs.mkdirSync(path.join(repoDir, "src"), { recursive: true });
     fs.mkdirSync(logDir, { recursive: true });
+    // Minimal .git layout (no subprocess needed) so `git rev-parse --show-toplevel`
+    // stops at `repoDir` instead of walking up to a parent repository.
+    fs.mkdirSync(path.join(repoDir, ".git", "objects"), { recursive: true });
+    fs.mkdirSync(path.join(repoDir, ".git", "refs"), { recursive: true });
+    fs.writeFileSync(path.join(repoDir, ".git", "HEAD"), "ref: refs/heads/main\n", "utf8");
 
     // Create one existing file; leave `src/removed.ts` missing on disk.
     fs.writeFileSync(
